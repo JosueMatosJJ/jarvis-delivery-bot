@@ -1,5 +1,8 @@
 .env
+delivery.db
+*.db-journal
+*.db-wal
+*.db-shm
+temp_audio.ogg
 venv/
 __pycache__/
-*.pyc
-delivery.db
