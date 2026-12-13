@@ -1,27 +1,24 @@
 # Jarvis — bot pessoal no Telegram
 
-Bot pessoal em Python para controlar gastos, ganhos, metas financeiras e a manutenção da moto por mensagens de texto ou áudio no Telegram.
+Bot pessoal em Python para registrar movimentações financeiras e acompanhar a troca de óleo da moto por mensagens de texto ou áudio no Telegram.
 
-A mensagem enviada ao bot é interpretada pela IA do Google (Gemini), que devolve a ação em JSON. O programa executa a ação e grava os dados em um banco SQLite local.
+A mensagem é interpretada pela IA do Google (Gemini), que devolve a ação em JSON. O programa executa a ação e grava os dados em um banco SQLite local chamado `delivery.db`.
 
-## O que ele faz
+## O que ele faz hoje
 
-- Registra gastos e ganhos a partir de frases comuns, sem comandos.
-- Cria metas financeiras e acompanha quanto já foi guardado para cada uma.
-- Consulta o saldo do mês corrente.
+- Registra movimentações financeiras a partir de frases comuns, sem comandos.
 - Aceita mensagens de voz: o áudio é enviado ao Gemini para transcrição e interpretação.
-- Registra a quilometragem da troca de óleo da moto e avisa quando a próxima troca está perto.
-- Faz uma verificação diária às 8h e avisa se os gastos do dia passarem da meta diária calculada a partir das metas cadastradas.
-- Só responde ao usuário autorizado pelo ID do Telegram.
+- Registra a quilometragem da troca de óleo da moto.
+- Consulta quantos quilômetros faltam para a próxima troca de óleo.
+- Envia uma mensagem diária às 8h perguntando a quilometragem atual da moto, se o computador estiver ligado.
+- Só responde ao usuário autorizado pelo ID do Telegram, em texto e em áudio.
 
 ## Exemplos de mensagens
 
 ```text
 Gastei 45 reais no mercado
-Recebi 300 reais de um serviço
-Quero guardar 2000 reais para a reserva
-Qual é meu saldo deste mês?
 Troquei o óleo da moto com 12500 km
+Quantos quilômetros faltam para a próxima troca de óleo?
 ```
 
 ## Tecnologias
@@ -54,25 +51,28 @@ GEMINI_API_KEY=chave_do_gemini
 MEU_ID_TELEGRAM=seu_id_numerico_no_telegram
 ```
 
-Depois execute:
+Depois execute, a partir da pasta do projeto:
 
 ```bash
 python jarvis_delivery.py
 ```
 
-O banco `jarvis.db` é criado automaticamente na primeira execução.
+O banco `delivery.db` é criado automaticamente na primeira execução.
 
 ## Estrutura
 
 ```text
-jarvis_delivery.py  # bot, interpretação das mensagens e ações financeiras
+jarvis_delivery.py  # bot, interpretação das mensagens e registro financeiro
 manutencao.py       # controle de troca de óleo da moto
 requirements.txt    # dependências do projeto
 .env.example        # modelo das variáveis de ambiente, sem segredos
 ```
 
+Os demais arquivos Python da raiz são scripts experimentais usados para descobrir modelos disponíveis do Gemini e não fazem parte do bot.
+
 ## Limitações conhecidas
 
 - Projeto pessoal, feito para um único usuário.
-- Ainda não tem testes automatizados.
+- Ainda não tem testes automatizados, consulta de saldo, metas financeiras nem comando para corrigir ou desfazer lançamentos.
 - A interpretação depende da resposta da IA em JSON; mensagens ambíguas podem ser classificadas errado.
+- O lembrete das 8h só é enviado se o computador estiver ligado nesse horário.
